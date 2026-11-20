@@ -1,2 +1,20 @@
-# KeepUp-
-KeepUp! is a live skill gap analyser using which you can set your goal for your dream job and know about your current skills. You can continue to edit your progress as you close the gap between your current skills and keep up with your dream goals simultaneously completing milestones for a sense of achievement
+# KeepUP! — Student Skill Gap Analyzer
+
+**Analyse • Improve • Grow**
+
+A clean, beginner-friendly multi-page web application built with pure **HTML, CSS, and Vanilla JavaScript** (no frameworks or build tools required).
+
+## Project Structure
+```text
+KeepUP/
+├── index.html   # All 5 views (Home, Assessment, Roadmap, Report, Taxonomy)
+├── style.css    # Saints Row purple theme, Light/Dark mode & A4 print styles
+├── script.js    # Skill gap calculation, localStorage persistence & CRUD logic
+└── README.md    # Setup instructions
+```
+
+## How to Run in VS Code
+1. Unzip `KeepUP-Website.zip`.
+2. Open VS Code → **File > Open Folder...** → select the `KeepUP` folder.
+3. Install the **Live Server** extension (by Ritwick Dey) if you don't have it.
+4. Right-click `index.html` and choose **Open with Live Server** (or simply double-click `index.html` in your file explorer).

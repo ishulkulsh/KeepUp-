@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeepUP! — Analyse • Improve • Grow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-page="home" aria-label="KeepUP! Home">
+        <!-- Custom KeepUP! SVG Logo -->
+        <svg class="brand-logo" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KeepUP! Logo">
+          <defs>
+            <linearGradient id="kuGradMain" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6d28d9" />
+              <stop offset="55%" stop-color="#9333ea" />
+              <stop offset="100%" stop-color="#d8b4fe" />
+            </linearGradient>
+            <linearGradient id="kuGradText" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#7c3aed" />
+            </linearGradient>
+          </defs>
+          <!-- Tilted K Icon with Growth Arrow & Code Brackets -->
+          <g transform="translate(2, 4)">
+            <!-- Left vertical bar of K -->
+            <path d="M8 6 C8 3.5 10 2 12.5 2 L21 2 C23 2 24.5 3.5 24.2 5.5 L18 52 C17.7 54 16 55.5 14 55.5 L5.5 55.5 C3.5 55.5 2 54 2.3 52 Z" fill="url(#kuGradMain)" />
+            <!-- Upward Arrow Arm -->
+            <path d="M19 31 L43 10 L36 6 L56 2 L52 22 L47 16 L28 33 L46 55.5 L31 55.5 L17 37 Z" fill="url(#kuGradMain)" />
+            <!-- </> Cutout Badge -->
+            <rect x="6" y="32" width="22" height="14" rx="4" fill="var(--bg-body)" />
+            <text x="17" y="42" text-anchor="middle" font-family="monospace" font-weight="800" font-size="10" fill="var(--text-primary)">&lt;/&gt;</text>
+            <!-- Ascending Growth Bars -->
+            <rect x="44" y="43" width="5" height="12.5" rx="1.5" fill="url(#kuGradMain)" opacity="0.85" />
+            <rect x="52" y="34" width="5" height="21.5" rx="1.5" fill="url(#kuGradMain)" />
+          </g>
+          <!-- Wordmark -->
+          <text x="72" y="38" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.8" fill="var(--logo-keep)">Keep</text>
+          <text x="155" y="38" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.8" fill="url(#kuGradText)">Up!</text>
+          <!-- Tagline -->
+          <text x="74" y="54" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.8" fill="var(--text-muted)">ANALYSE • IMPROVE • GROW</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="assess">Assessment</button>
+        <button class="nav-link" data-page="roadmap">Roadmap</button>
+        <button class="nav-link" data-page="report">Report</button>
+        <button class="nav-link" data-page="taxonomy">Taxonomy</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ================= PAGE 1: HOME ================= -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill-badge">Student Skill Gap Analyzer</span>
+          <h1>Compare your skills against <span class="gradient-text">industry roles</span> and close the gap fast.</h1>
+          <p class="hero-sub">
+            KeepUP! maps your current proficiency against target career profiles, highlights exact skill gaps, builds an actionable roadmap, and exports a clean printable report.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-goto="assess">Start Skill Assessment →</button>
+            <button class="btn btn-outline" data-goto="taxonomy">Customize Skill Profiles</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong id="homeProfileCount">4</strong>
+              <span>Target Profiles</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="homeSkillCount">24</strong>
+              <span>Tracked Skills</span>
+            </div>
+            <div class="stat-chip">
+              <strong>0–4</strong>
+              <span>Proficiency Scale</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Target Profile Preview Card -->
+        <div class="preview-card card">
+          <div class="preview-header">
+            <div>
+              <span class="preview-label">TARGET PROFILE PREVIEW</span>
+              <h3 id="previewRoleTitle">Frontend Developer</h3>
+            </div>
+            <select id="previewRoleSelect" class="input-select compact" aria-label="Select Target Profile Preview"></select>
+          </div>
+
+          <div class="preview-score-row">
+            <div class="score-circle">
+              <span id="previewMatchPct">75%</span>
+              <small id="previewModeLabel">Sample</small>
+            </div>
+            <div class="preview-summary">
+              <p id="previewRoleDesc">Modern UI engineering with semantic HTML, responsive CSS, JavaScript, and React.</p>
+              <div class="progress-track">
+                <div id="previewProgressBar" class="progress-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-skills" id="previewSkillsList"></div>
+
+          <div class="preview-footer">
+            <button class="btn btn-primary full-width" id="previewAssessBtn">Assess Yourself for This Role</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>How KeepUP! Works</h2>
+          <p>Four simple steps from self-evaluation to placement readiness.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="card step-card">
+            <div class="step-num">01</div>
+            <h3>Pick a Target Profile</h3>
+            <p>Choose from Frontend, Backend, Data Analyst, Java Full Stack, or add your own custom role.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-num">02</div>
+            <h3>Rate Your Skills</h3>
+            <p>Score yourself honestly from 0 (None) to 4 (Expert) and see real-time gap calculations.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-num">03</div>
+            <h3>Follow Your Roadmap</h3>
+            <p>Track curated milestones, mark progress, and sync completed skills back to your score.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-num">04</div>
+            <h3>Print Your Report</h3>
+            <p>Export a clean, A4-ready skill gap report for mentors, college reviews, or personal tracking.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Target Skill Profiles -->
+      <section class="section-block">
+        <div class="section-head row-between">
+          <div>
+            <h2>Popular Target Skill Profiles</h2>
+            <p>Preview required skills or jump straight into an assessment.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" data-goto="taxonomy">+ Add / Edit Profiles</button>
+        </div>
+        <div id="homeProfilesGrid" class="profiles-grid"></div>
+      </section>
+    </section>
+
+    <!-- ================= PAGE 2: SELF-SKILL ASSESSMENT & GAP CALCULATION ================= -->
+    <section id="page-assess" class="page">
+      <div class="page-header">
+        <div>
+          <span class="pill-badge">Step 1 • Self-Evaluation</span>
+          <h1>Self-Skill Assessment & Gap Calculation</h1>
+          <p>Enter your details, select your target role, and rate your current proficiency on each skill.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" id="quickFillBtn">Quick Fill Sample</button>
+          <button class="btn btn-ghost btn-sm" id="resetRatingsBtn">Reset Ratings</button>
+        </div>
+      </div>
+
+      <!-- Student Details & Role Selector -->
+      <div class="card form-bar">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" class="input-field" placeholder="e.g., Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="studentCollege">College / Branch</label>
+          <input type="text" id="studentCollege" class="input-field" placeholder="e.g., B.Tech CSE, 3rd Year" />
+        </div>
+        <div class="form-group">
+          <label for="assessRoleSelect">Target Skill Profile</label>
+          <select id="assessRoleSelect" class="input-select"></select>
+        </div>
+      </div>
+
+      <!-- Scale Legend -->
+      <div class="scale-legend">
+        <span><strong>0</strong> None</span>
+        <span><strong>1</strong> Beginner</span>
+        <span><strong>2</strong> Intermediate</span>
+        <span><strong>3</strong> Proficient</span>
+        <span><strong>4</strong> Expert</span>
+      </div>
+
+      <div class="assess-layout">
+        <!-- Left: Skill Rating List -->
+        <div class="card">
+          <div class="card-head-row">
+            <h2 id="assessRoleHeading">Rate Your Skills</h2>
+            <span class="badge-subtle" id="assessSkillCountBadge">0 skills</span>
+          </div>
+          <div id="assessmentSkillsContainer" class="skill-rating-list"></div>
+        </div>
+
+        <!-- Right: Live Gap Calculation Dashboard -->
+        <div class="card sticky-panel">
+          <h2>Live Gap Dashboard</h2>
+          <div class="readiness-box">
+            <div class="readiness-top">
+              <span>Overall Readiness</span>
+              <strong id="gapReadinessPct">0%</strong>
+            </div>
+            <div class="progress-track lg">
+              <div id="gapReadinessBar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p class="readiness-verdict" id="gapVerdictText">Rate your skills to calculate your readiness.</p>
+          </div>
+
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini success">
+              <strong id="kpiMatched">0</strong>
+              <span>Matched</span>
+            </div>
+            <div class="kpi-mini warning">
+              <strong id="kpiPartial">0</strong>
+              <span>Partial Gap</span>
+            </div>
+            <div class="kpi-mini danger">
+              <strong id="kpiCritical">0</strong>
+              <span>Critical Gap</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Skill-by-Skill Comparison</h3>
+          <div id="gapComparisonBars" class="gap-bars-list"></div>
+
+          <div class="panel-cta">
+            <button class="btn btn-primary full-width" data-goto="roadmap">View Recommendations & Roadmap →</button>
+            <button class="btn btn-outline full-width" data-goto="report">Generate Printable Report</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: RECOMMENDATIONS & PROGRESS TRACKING ================= -->
+    <section id="page-roadmap" class="page">
+      <div class="page-header">
+        <div>
+          <span class="pill-badge">Step 2 • Improve & Track</span>
+          <h1>Recommendations & Progress Tracking</h1>
+          <p>Focus on high-priority gaps first. Check off milestones and sync completed skills back to your assessment.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary btn-sm" id="syncToAssessmentBtn">Sync Completed to Assessment</button>
+        </div>
+      </div>
+
+      <!-- Progress Summary Strip -->
+      <div class="card roadmap-summary">
+        <div class="summary-metric">
+          <span>Target Role</span>
+          <strong id="roadmapRoleName">—</strong>
+        </div>
+        <div class="summary-metric">
+          <span>Current Readiness</span>
+          <strong id="roadmapCurrentPct">0%</strong>
+        </div>
+        <div class="summary-metric">
+          <span>Projected Readiness</span>
+          <strong class="accent-text" id="roadmapProjectedPct">0%</strong>
+        </div>
+        <div class="summary-metric">
+          <span>Milestones Done</span>
+          <strong id="roadmapMilestonesDone">0 / 0</strong>
+        </div>
+      </div>
+
+      <div id="roadmapContainer" class="roadmap-grid"></div>
+    </section>
+
+    <!-- ================= PAGE 4: PRINTABLE REPORT ================= -->
+    <section id="page-report" class="page">
+      <div class="page-header no-print">
+        <div>
+          <span class="pill-badge">Step 3 • Export & Share</span>
+          <h1>Skill Gap Analysis Report</h1>
+          <p>Review your complete assessment summary, copy as text, or print a clean A4 PDF report.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" id="copyReportBtn">Copy Text Summary</button>
+          <button class="btn btn-primary btn-sm" id="printReportBtn">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Report Sheet -->
+      <div class="report-sheet" id="reportSheet">
+        <div class="report-top">
+          <div class="report-brand">
+            <svg class="report-logo" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="kuGradPrint" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6d28d9" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(2, 4)">
+                <path d="M8 6 C8 3.5 10 2 12.5 2 L21 2 C23 2 24.5 3.5 24.2 5.5 L18 52 C17.7 54 16 55.5 14 55.5 L5.5 55.5 C3.5 55.5 2 54 2.3 52 Z" fill="url(#kuGradPrint)" />
+                <path d="M19 31 L43 10 L36 6 L56 2 L52 22 L47 16 L28 33 L46 55.5 L31 55.5 L17 37 Z" fill="url(#kuGradPrint)" />
+                <rect x="6" y="32" width="22" height="14" rx="4" fill="#ffffff" />
+                <text x="17" y="42" text-anchor="middle" font-family="monospace" font-weight="800" font-size="10" fill="#1e1b4b">&lt;/&gt;</text>
+                <rect x="44" y="43" width="5" height="12.5" rx="1.5" fill="url(#kuGradPrint)" opacity="0.85" />
+                <rect x="52" y="34" width="5" height="21.5" rx="1.5" fill="url(#kuGradPrint)" />
+              </g>
+              <text x="72" y="38" font-family="system-ui, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.8" fill="var(--report-ink)">Keep</text>
+              <text x="155" y="38" font-family="system-ui, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.8" fill="#7c3aed">Up!</text>
+              <text x="74" y="54" font-family="system-ui, sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.8" fill="var(--report-muted)">ANALYSE • IMPROVE • GROW</text>
+            </svg>
+          </div>
+          <div class="report-meta">
+            <h2>Skill Gap Assessment Report</h2>
+            <p id="reportDate">Generated on: —</p>
+          </div>
+        </div>
+
+        <div class="report-student-grid">
+          <div><span>Student Name</span><strong id="repStudentName">Not Specified</strong></div>
+          <div><span>College / Branch</span><strong id="repStudentCollege">Not Specified</strong></div>
+          <div><span>Target Role</span><strong id="repTargetRole">—</strong></div>
+          <div><span>Overall Readiness</span><strong id="repReadiness">0%</strong></div>
+        </div>
+
+        <div class="report-section">
+          <h3>1. Executive Summary</h3>
+          <p id="repExecSummary"></p>
+        </div>
+
+        <div class="report-section">
+          <h3>2. Skill Comparison Matrix</h3>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Category</th>
+                  <th>Current</th>
+                  <th>Target</th>
+                  <th>Gap</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="repSkillsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="report-section">
+          <h3>3. Prioritized Learning Roadmap</h3>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Skill</th>
+                  <th>Recommended Focus</th>
+                  <th>Progress Status</th>
+                </tr>
+              </thead>
+              <tbody id="repRoadmapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="report-footer">
+          <span>KeepUP! Student Skill Gap System</span>
+          <span>Scale: 0 (None) • 1 (Beginner) • 2 (Intermediate) • 3 (Proficient) • 4 (Expert)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: EDITABLE SKILL TAXONOMY ================= -->
+    <section id="page-taxonomy" class="page">
+      <div class="page-header">
+        <div>
+          <span class="pill-badge">Admin / Customizer</span>
+          <h1>Editable Skill Taxonomy</h1>
+          <p>Create new target profiles, edit required skill levels, or customize learning resources. Changes sync everywhere automatically.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline btn-sm" id="addNewProfileBtn">+ New Profile</button>
+          <button class="btn btn-danger-outline btn-sm" id="resetTaxonomyBtn">Reset to Defaults</button>
+        </div>
+      </div>
+
+      <div class="taxonomy-layout">
+        <!-- Left: List of Profiles -->
+        <div class="card">
+          <h2>Target Profiles</h2>
+          <div id="taxonomyProfileList" class="taxonomy-list"></div>
+        </div>
+
+        <!-- Right: Profile & Skills Editor -->
+        <div class="card" id="taxonomyEditorCard">
+          <div class="card-head-row">
+            <h2 id="editorHeading">Edit Profile</h2>
+            <button class="btn btn-danger-outline btn-xs" id="deleteProfileBtn">Delete Profile</button>
+          </div>
+
+          <form id="profileMetaForm" class="editor-meta-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="editProfileName">Role Title</label>
+                <input type="text" id="editProfileName" class="input-field" required />
+              </div>
+              <div class="form-group">
+                <label for="editProfileTag">Domain Tag</label>
+                <input type="text" id="editProfileTag" class="input-field" placeholder="e.g., Web, Data, Cloud" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="editProfileDesc">Short Description</label>
+              <input type="text" id="editProfileDesc" class="input-field" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile Details</button>
+          </form>
+
+          <hr class="divider" />
+
+          <div class="card-head-row">
+            <h3>Required Skills</h3>
+            <span class="badge-subtle" id="editorSkillCount">0 skills</span>
+          </div>
+
+          <div id="editorSkillsList" class="editor-skills-list"></div>
+
+          <!-- Add New Skill Form -->
+          <form id="addSkillForm" class="add-skill-box">
+            <h4>Add Skill to Profile</h4>
+            <div class="form-row-3">
+              <input type="text" id="newSkillName" class="input-field" placeholder="Skill name (e.g., Docker)" required />
+              <input type="text" id="newSkillCategory" class="input-field" placeholder="Category (e.g., DevOps)" required />
+              <select id="newSkillTarget" class="input-select">
+                <option value="2">Target: 2 (Intermediate)</option>
+                <option value="3" selected>Target: 3 (Proficient)</option>
+                <option value="4">Target: 4 (Expert)</option>
+                <option value="1">Target: 1 (Beginner)</option>
+              </select>
+            </div>
+            <input type="text" id="newSkillResource" class="input-field" placeholder="Recommended learning focus / resource" required />
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Skill</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>KeepUP!</strong> — Analyse • Improve • Grow
+      </div>
+      <p class="footer-note">Built with pure HTML, CSS & JavaScript. All data is saved locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- ================= CONFIRMATION MODAL ================= -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card card">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
