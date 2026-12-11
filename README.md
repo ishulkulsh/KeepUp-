@@ -35,4 +35,6 @@ KeepUP/
 
 
 
-4. Right-click `index.html` and choose **Open with Live Server** (or simply double-click `index.html` in your file explorer).
+4. Right-click `index.html` and choose **Open with Live Server** (or simply double-click `index.html` in your file explorer
+
+## Importance = This project will enhance source thinking and analytical skills by the usage of time. 
