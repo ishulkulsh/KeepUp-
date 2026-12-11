@@ -33,4 +33,6 @@ KeepUP/
 
 3. Install the **Live Server** extension (by Ritwick Dey) if you don't have it.
 
+
+
 4. Right-click `index.html` and choose **Open with Live Server** (or simply double-click `index.html` in your file explorer).
